@@ -82,6 +82,7 @@ jobs:
       - uses: msys2/setup-msys2@v2
         if: matrix.target_name == 'x86_64-windows-gnu'
         with:
+          msystem: UCRT64
           update: true
 
       - uses: conda-incubator/setup-miniconda@v3
@@ -125,8 +126,8 @@ jobs:
               export GMP_LIB=$CONDA_PREFIX/Library/lib
           fi
           if [ "${{ matrix.target_name }}" == "x86_64-windows-gnu" ]; then
-              pacman --noconfirm -S --needed make mingw64/mingw-w64-x86_64-cmake mingw64/mingw-w64-x86_64-gcc \
-              mingw-w64-x86_64-ntldd mingw64/mingw-w64-x86_64-gmp
+              pacman --noconfirm -S --needed make mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-gcc \
+              mingw-w64-ucrt-x86_64-ntldd mingw-w64-ucrt-x86_64-gmp
               CMAKE_ARGS+=(-G "MSYS Makefiles")
           fi
           if [ "$RUNNER_OS" == "macOS" ]; then
